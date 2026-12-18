@@ -1,0 +1,7 @@
+.chrome/
+shot-*.png
+test.html
+_smoke.html
+_shot.html
+node_modules/
+.DS_Store

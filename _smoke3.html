@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><title>smoke3</title></head><body>
+<div id="boot"><div id="boot-actions"></div></div>
+<div id="app" class="app hidden" aria-hidden="true"><header class="topbar"><button class="brand"></button><span id="season-chip"></span><button data-action="openSocial"></button><button data-action="openSaves"></button></header><main id="screen"></main>
+<nav class="bottomnav" id="bottomnav"><button class="nav-item" data-tab="home" data-action="tab:home"></button><button class="nav-item" data-tab="career" data-action="tab:career"></button><button class="nav-item" data-tab="matches" data-action="tab:matches"></button><button class="nav-item" data-tab="tournaments" data-action="tab:tournaments"></button><button class="nav-item" data-tab="profile" data-action="tab:profile"></button></nav></div>
+<div id="modal-root"></div><div id="toast-root"></div>
+<script src="data/countries.js"></script><script src="data/clubs.js"></script><script src="data/second-divisions.js"></script><script src="data/players.js"></script><script src="data/players-more.js"></script><script src="data/competitions.js"></script><script src="data/club-logos.js"></script><script src="systems/core.js"></script><script src="systems/league-engine.js"></script><script src="systems/match-engine.js"></script><script src="systems/tournament-engine.js"></script><script src="systems/cup-engine.js"></script><script src="systems/social-engine.js"></script><script src="systems/career-engine.js"></script><script src="systems/save-engine.js"></script><script src="app/ui.js"></script><script src="app/ui-more.js"></script>
+<script>
+window.addEventListener('load',function(){var out=[];function log(x){out.push(String(x));}
+window.onerror=function(m,s,l){out.push('ERR '+m+' @'+l);};
+try{
+FS.UI.boot(); FS.UI.actions.newCareer(); FS.UI.actions.season(0); FS.UI.actions.mode('mid'); FS.UI.actions.toDetails();
+document.getElementById('w-first').value='Тест'; document.getElementById('w-last').value='Дивизион';
+FS.UI.actions.toClub(); log('second club in list '+(document.getElementById('club-list').innerHTML.indexOf('sd-sunderland')>-1));
+FS.UI.actions.pickClub('sd-sunderland'); FS.UI.actions.startCareer();
+log('tier '+FS.UI.state.world.leagueTier+' teams '+FS.UI.state.world.leagueTeams.length+' rounds '+FS.UI.state.world.structure.rounds+' cup '+(FS.UI.state.world.cup&&FS.UI.state.world.cup.teams.length));
+FS.UI.actions.tourTab('league'); FS.UI.actions.tab('tournaments'); log('league title second '+(document.getElementById('screen').innerHTML.indexOf('Чемпионшип')>-1));
+FS.UI.actions.toggleDivision(); log('toggle top '+(document.getElementById('screen').innerHTML.indexOf('Премьер-лига')>-1));
+FS.UI.actions.toggleDivision();
+let evCount={},guard=0;
+for(;guard<100;guard++){var ev=FS.Career.nextEvent(FS.UI.state); if(ev.type==='seasonEnd'){ FS.UI.showSummary(ev.summary); log('summary div '+FS.UI.state.summary.division+' move '+(FS.UI.state.summary.divisionUpdate&&FS.UI.state.summary.divisionUpdate.movement)+' len '+document.getElementById('screen').innerHTML.length); break;} evCount[ev.type]=(evCount[ev.type]||0)+1; FS.Career.playPending(FS.UI.state);}
+log('events '+JSON.stringify(evCount)+' divs '+FS.UI.state.world.divisions.eng['1'].length+'/'+FS.UI.state.world.divisions.eng['2'].length);
+FS.UI.actions.stayClub(); log('new season tier '+FS.UI.state.world.leagueTier+' club '+FS.UI.state.player.clubId);
+FS.UI.actions.tab('profile'); log('profile '+document.getElementById('screen').innerHTML.length);
+log('done');
+}catch(e){out.push('FATAL '+e.message+' | '+(e.stack||'').split('\n').slice(0,4).join(' | '));}
+var pre=document.createElement('pre');pre.id='out';pre.textContent=out.join('\n');document.body.appendChild(pre);});
+</script></body></html>

@@ -1,0 +1,14 @@
+{
+  "name": "FOOTBALL SIM",
+  "short_name": "FOOTBALL SIM",
+  "description": "Реалистичный футбольный симулятор карьеры: 40 лиг, реальные клубы и игроки, 15 исторических сезонов.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#eef7ff",
+  "theme_color": "#eaf5ff",
+  "lang": "ru",
+  "orientation": "portrait-primary",
+  "icons": [
+    { "src": "assets/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
+}

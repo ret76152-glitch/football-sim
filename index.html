@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="FOOTBALL SIM — реалистичный футбольный симулятор карьеры: реальные клубы, лиги, трансферы, еврокубки и сборные.">
+<meta name="theme-color" content="#eaf5ff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="FOOTBALL SIM">
+<title>FOOTBALL SIM</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div id="app" class="app hidden" aria-hidden="true">
+  <header class="topbar" id="topbar">
+    <button class="brand" data-action="tab:home" aria-label="FOOTBALL SIM — на главную">
+      <span class="brand-ball" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff"/><circle cx="16" cy="16" r="14" fill="none" stroke="#0b2b4e" stroke-width="2"/><path d="M16 6l7 5-2.5 8h-9L9 11z" fill="#0b84f3"/><path d="M16 6v-2M23 11l3-1M20.5 19l2 3M11.5 19l-2 3M9 11l-3-1" stroke="#0b2b4e" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <span class="brand-text">FOOTBALL <b>SIM</b></span>
+    </button>
+    <div class="topbar-right">
+      <span class="season-chip" id="season-chip">—</span>
+      <button class="icon-btn" data-action="openSocial" aria-label="Соцсети" title="Соцсети">
+        <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-8.5 8.5 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.7a8.5 8.5 0 1 1 16.1-3.8z"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></svg>
+      </button>
+      <button class="icon-btn" data-action="openSaves" aria-label="Сохранения" title="Сохранения">
+        <svg viewBox="0 0 24 24"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><path d="M17 21v-8H7v8M7 3v5h8"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main id="screen" class="screen" role="main" aria-live="polite"></main>
+
+  <nav class="bottomnav" id="bottomnav" role="navigation" aria-label="Основная навигация">
+    <button class="nav-item active" data-action="tab:home" data-tab="home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H15v-7H9v7H4.5A1.5 1.5 0 0 1 3 20z"/></svg>
+      <span>Главная</span>
+    </button>
+    <button class="nav-item" data-action="tab:career" data-tab="career">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.4 6.8 19.1l1-5.8L3.5 9.2l5.9-.9z"/></svg>
+      <span>Карьера</span>
+    </button>
+    <button class="nav-item" data-action="tab:matches" data-tab="matches">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2M12 3.2v1.2M20.8 12h-1.2M12 20.8v-1.2M3.2 12h1.2"/></svg>
+      <span>Матчи</span>
+    </button>
+    <button class="nav-item" data-action="tab:tournaments" data-tab="tournaments">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4h10v3a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a4 4 0 0 0 4 4M17 5h3v2a4 4 0 0 1-4 4M12 12v5M8 21h8M9 17h6"/></svg>
+      <span>Турниры</span>
+    </button>
+    <button class="nav-item" data-action="tab:profile" data-tab="profile">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg>
+      <span>Профиль</span>
+    </button>
+  </nav>
+</div>
+
+<div id="boot" class="boot">
+  <div class="boot-inner">
+    <div class="boot-logo">
+      <span class="brand-ball big" aria-hidden="true">
+        <svg viewBox="0 0 32 32"><circle cx="16" cy="16" r="14" fill="#fff"/><circle cx="16" cy="16" r="14" fill="none" stroke="#0b2b4e" stroke-width="2"/><path d="M16 6l7 5-2.5 8h-9L9 11z" fill="#0b84f3"/><path d="M16 6v-2M23 11l3-1M20.5 19l2 3M11.5 19l-2 3M9 11l-3-1" stroke="#0b2b4e" stroke-width="2" stroke-linecap="round"/></svg>
+      </span>
+      <h1>FOOTBALL <b>SIM</b></h1>
+      <p>Реальная футбольная карьера · 40 лиг · 15 сезонов</p>
+    </div>
+    <div class="boot-actions" id="boot-actions">
+      <div class="boot-loading">Загрузка баз данных…</div>
+    </div>
+    <div class="boot-foot">
+      <span>2012/13 — 2026/27</span>
+      <span>v1.0</span>
+    </div>
+  </div>
+</div>
+
+<div id="modal-root"></div>
+<div id="toast-root" class="toast-root" aria-live="polite"></div>
+
+<noscript><div class="noscript">Для игры нужен JavaScript.</div></noscript>
+
+<script src="data/countries.js"></script>
+<script src="data/clubs.js"></script>
+<script src="data/second-divisions.js"></script>
+<script src="data/players.js"></script>
+<script src="data/players-more.js"></script>
+<script src="data/competitions.js"></script>
+<script src="data/club-logos.js"></script>
+<script src="systems/core.js"></script>
+<script src="systems/league-engine.js"></script>
+<script src="systems/match-engine.js"></script>
+<script src="systems/tournament-engine.js"></script>
+<script src="systems/cup-engine.js"></script>
+<script src="systems/social-engine.js"></script>
+<script src="systems/career-engine.js"></script>
+<script src="systems/save-engine.js"></script>
+<script src="app/ui.js"></script>
+<script src="app/ui-more.js"></script>
+<script src="app/main.js"></script>
+</body>
+</html>

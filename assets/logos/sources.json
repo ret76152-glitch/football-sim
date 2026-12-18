@@ -1,0 +1,356 @@
+[
+  [
+    "mci",
+    "assets/logos/mci.svg",
+    "Manchester City F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/e/eb/Manchester_City_FC_badge.svg"
+  ],
+  [
+    "mun",
+    "assets/logos/mun.svg",
+    "Manchester United F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/7/7a/Manchester_United_FC_crest.svg"
+  ],
+  [
+    "liv",
+    "assets/logos/liv.svg",
+    "Liverpool F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/0/0c/Liverpool_FC.svg"
+  ],
+  [
+    "ars",
+    "assets/logos/ars.svg",
+    "Arsenal F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/5/53/Arsenal_FC.svg"
+  ],
+  [
+    "che",
+    "assets/logos/che.svg",
+    "Chelsea F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/c/cc/Chelsea_FC.svg"
+  ],
+  [
+    "tot",
+    "assets/logos/tot.svg",
+    "Tottenham Hotspur F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/b/b4/Tottenham_Hotspur.svg"
+  ],
+  [
+    "new",
+    "assets/logos/new.svg",
+    "Newcastle United F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/8/87/Newcastle_United_FC_2026_crest.svg"
+  ],
+  [
+    "avl",
+    "assets/logos/avl.svg",
+    "Aston Villa F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/9/9a/Aston_Villa_FC_new_crest.svg"
+  ],
+  [
+    "rma",
+    "assets/logos/rma.svg",
+    "Real Madrid CF",
+    "https://upload.wikimedia.org/wikipedia/en/5/56/Real_Madrid_CF.svg"
+  ],
+  [
+    "bar",
+    "assets/logos/bar.svg",
+    "FC Barcelona",
+    "https://upload.wikimedia.org/wikipedia/en/4/47/FC_Barcelona_%28crest%29.svg"
+  ],
+  [
+    "atm",
+    "assets/logos/atm.svg",
+    "Atlético Madrid",
+    "https://upload.wikimedia.org/wikipedia/en/f/f9/Atletico_Madrid_Logo_2024.svg"
+  ],
+  [
+    "sev",
+    "assets/logos/sev.svg",
+    "Sevilla FC",
+    "https://upload.wikimedia.org/wikipedia/en/3/3b/Sevilla_FC_logo.svg"
+  ],
+  [
+    "val",
+    "assets/logos/val.svg",
+    "Valencia CF",
+    "https://upload.wikimedia.org/wikipedia/en/c/ce/Valenciacf.svg"
+  ],
+  [
+    "vil",
+    "assets/logos/vil.svg",
+    "Villarreal CF",
+    "https://upload.wikimedia.org/wikipedia/en/b/b9/Villarreal_CF_logo-en.svg"
+  ],
+  [
+    "ath",
+    "assets/logos/ath.svg",
+    "Athletic Bilbao",
+    "https://upload.wikimedia.org/wikipedia/en/9/98/Club_Athletic_Bilbao_logo.svg"
+  ],
+  [
+    "bay",
+    "assets/logos/bay.svg",
+    "FC Bayern Munich",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8d/FC_Bayern_M%C3%BCnchen_logo_%282024%29.svg"
+  ],
+  [
+    "bvb",
+    "assets/logos/bvb.svg",
+    "Borussia Dortmund",
+    "https://upload.wikimedia.org/wikipedia/commons/6/67/Borussia_Dortmund_logo.svg"
+  ],
+  [
+    "b04",
+    "assets/logos/b04.svg",
+    "Bayer 04 Leverkusen",
+    "https://upload.wikimedia.org/wikipedia/en/5/59/Bayer_04_Leverkusen_logo.svg"
+  ],
+  [
+    "rbl",
+    "assets/logos/rbl.svg",
+    "RB Leipzig",
+    "https://upload.wikimedia.org/wikipedia/en/0/04/RB_Leipzig_2014_logo.svg"
+  ],
+  [
+    "s04",
+    "assets/logos/s04.svg",
+    "FC Schalke 04",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/FC_Schalke_04_Logo.svg"
+  ],
+  [
+    "inter",
+    "assets/logos/inter.svg",
+    "Inter Milan",
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/FC_Internazionale_Milano_2021.svg"
+  ],
+  [
+    "mil",
+    "assets/logos/mil.svg",
+    "AC Milan",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/Logo_of_AC_Milan.svg"
+  ],
+  [
+    "nap",
+    "assets/logos/nap.svg",
+    "SSC Napoli",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/SSC_Napoli_2025_%28white_and_azure%29.svg"
+  ],
+  [
+    "rom",
+    "assets/logos/rom.svg",
+    "AS Roma",
+    "https://upload.wikimedia.org/wikipedia/en/f/f7/AS_Roma_logo_%282017%29.svg"
+  ],
+  [
+    "laz",
+    "assets/logos/laz.svg",
+    "SS Lazio",
+    "https://upload.wikimedia.org/wikipedia/en/c/ce/S.S._Lazio_badge.svg"
+  ],
+  [
+    "ata",
+    "assets/logos/ata.svg",
+    "Atalanta BC",
+    "https://upload.wikimedia.org/wikipedia/en/f/f2/Atalanta_BC_new_logo.svg"
+  ],
+  [
+    "psg",
+    "assets/logos/psg.svg",
+    "Paris Saint-Germain FC",
+    "https://upload.wikimedia.org/wikipedia/en/a/a7/Paris_Saint-Germain_F.C..svg"
+  ],
+  [
+    "om",
+    "assets/logos/om.svg",
+    "Olympique de Marseille",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4f/Olympique_de_Marseille_2026_logo.svg"
+  ],
+  [
+    "ol",
+    "assets/logos/ol.svg",
+    "Olympique Lyonnais",
+    "https://upload.wikimedia.org/wikipedia/en/1/1c/Olympique_Lyonnais_logo.svg"
+  ],
+  [
+    "asm",
+    "assets/logos/asm.svg",
+    "AS Monaco FC",
+    "https://upload.wikimedia.org/wikipedia/en/c/cf/LogoASMonacoFC2021.svg"
+  ],
+  [
+    "losc",
+    "assets/logos/losc.svg",
+    "Lille OSC",
+    "https://upload.wikimedia.org/wikipedia/en/3/3f/Lille_OSC_2018_logo.svg"
+  ],
+  [
+    "ben",
+    "assets/logos/ben.svg",
+    "S.L. Benfica",
+    "https://upload.wikimedia.org/wikipedia/en/a/a2/SL_Benfica_logo.svg"
+  ],
+  [
+    "por",
+    "assets/logos/por.svg",
+    "FC Porto",
+    "https://upload.wikimedia.org/wikipedia/en/f/f1/FC_Porto.svg"
+  ],
+  [
+    "spo",
+    "assets/logos/spo.svg",
+    "Sporting CP",
+    "https://upload.wikimedia.org/wikipedia/en/9/97/Sporting_Clube_de_Portugal_logo_%282026%29.svg"
+  ],
+  [
+    "ajx",
+    "assets/logos/ajx.png",
+    "AFC Ajax",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0d/Logo_AFC_Ajax_%281928-1991%2C_2025-%29.png"
+  ],
+  [
+    "psv",
+    "assets/logos/psv.svg",
+    "PSV Eindhoven",
+    "https://upload.wikimedia.org/wikipedia/en/0/05/PSV_Eindhoven.svg"
+  ],
+  [
+    "fey",
+    "assets/logos/fey.svg",
+    "Feyenoord",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f9/Feyenoord_logo_since_2024.svg"
+  ],
+  [
+    "gal",
+    "assets/logos/gal.svg",
+    "Galatasaray S.K. (football)",
+    "https://upload.wikimedia.org/wikipedia/commons/0/07/Galatasaray_S.K._Logo_2026_5-stars.svg"
+  ],
+  [
+    "fen",
+    "assets/logos/fen.svg",
+    "Fenerbahçe S.K. (football)",
+    "https://upload.wikimedia.org/wikipedia/en/3/39/Fenerbah%C3%A7e.svg"
+  ],
+  [
+    "bes",
+    "assets/logos/bes.svg",
+    "Beşiktaş J.K.",
+    "https://upload.wikimedia.org/wikipedia/commons/d/da/BesiktasJK-Logo.svg"
+  ],
+  [
+    "celtic",
+    "assets/logos/celtic.svg",
+    "Celtic F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/7/71/Celtic_FC_crest.svg"
+  ],
+  [
+    "rangers",
+    "assets/logos/rangers.svg",
+    "Rangers F.C.",
+    "https://upload.wikimedia.org/wikipedia/en/4/43/Rangers_FC.svg"
+  ],
+  [
+    "fla",
+    "assets/logos/fla.svg",
+    "CR Flamengo",
+    "https://upload.wikimedia.org/wikipedia/commons/9/96/Clube_de_Regatas_do_Flamengo_logo.svg"
+  ],
+  [
+    "pal",
+    "assets/logos/pal.svg",
+    "Sociedade Esportiva Palmeiras",
+    "https://upload.wikimedia.org/wikipedia/commons/6/68/Sociedade_Esportiva_Palmeiras_logo_%281_red_star%29.svg"
+  ],
+  [
+    "cor",
+    "assets/logos/cor.svg",
+    "Sport Club Corinthians Paulista",
+    "https://upload.wikimedia.org/wikipedia/en/5/5a/Sport_Club_Corinthians_Paulista_crest.svg"
+  ],
+  [
+    "sao",
+    "assets/logos/sao.svg",
+    "São Paulo FC",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f4/S%C3%A3o_Paulo_Futebol_Clube_logo_%282022%29.svg"
+  ],
+  [
+    "flu",
+    "assets/logos/flu.svg",
+    "Fluminense FC",
+    "https://upload.wikimedia.org/wikipedia/commons/1/12/Fluminense_Football_Club.svg"
+  ],
+  [
+    "botafogo",
+    "assets/logos/botafogo.svg",
+    "Botafogo de Futebol e Regatas",
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Botafogo_de_Futebol_e_Regatas_logo.svg"
+  ],
+  [
+    "riv",
+    "assets/logos/riv.svg",
+    "Club Atlético River Plate",
+    "https://upload.wikimedia.org/wikipedia/commons/4/43/Club_Atl%C3%A9tico_River_Plate_logo.svg"
+  ],
+  [
+    "boc",
+    "assets/logos/boc.svg",
+    "Boca Juniors",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e3/Boca_Juniors_logo18.svg"
+  ],
+  [
+    "hilal",
+    "assets/logos/hilal.svg",
+    "Al Hilal SFC",
+    "https://upload.wikimedia.org/wikipedia/commons/5/55/Al_Hilal_SFC_Logo.svg"
+  ],
+  [
+    "nassr",
+    "assets/logos/nassr.svg",
+    "Al Nassr FC",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3f/Nassr_FC_Logo.svg"
+  ],
+  [
+    "mia",
+    "assets/logos/mia.svg",
+    "Inter Miami CF",
+    "https://upload.wikimedia.org/wikipedia/en/5/5c/Inter_Miami_CF_logo.svg"
+  ],
+  [
+    "lag",
+    "assets/logos/lag.svg",
+    "LA Galaxy",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ae/LA_Galaxy_logo_%282026%29.svg"
+  ],
+  [
+    "ame",
+    "assets/logos/ame.svg",
+    "Club América",
+    "https://upload.wikimedia.org/wikipedia/en/c/c1/Club_Am%C3%A9rica_crest.svg"
+  ],
+  [
+    "chi",
+    "assets/logos/chi.svg",
+    "C.D. Guadalajara",
+    "https://upload.wikimedia.org/wikipedia/en/f/f0/Guadalajara_CD.svg"
+  ],
+  [
+    "kash",
+    "assets/logos/kash.svg",
+    "Kashima Antlers",
+    "https://upload.wikimedia.org/wikipedia/en/3/37/Kashima_Antlers.svg"
+  ],
+  [
+    "jeon",
+    "assets/logos/jeon.svg",
+    "Jeonbuk Hyundai Motors",
+    "https://upload.wikimedia.org/wikipedia/en/2/23/Jeonbuk_Hyundai_Motors.svg"
+  ],
+  [
+    "syd",
+    "assets/logos/syd.svg",
+    "Sydney FC",
+    "https://upload.wikimedia.org/wikipedia/en/e/e0/Sydney_FC_Logo.svg"
+  ]
+]

@@ -39,6 +39,7 @@
     const stages = { r16: "1/8", qf: "1/4", sf: "1/2", final: "Финал", group: "Группа", league: "Тур" };
     if (ev.type === "league") return comp + " · тур " + (ev.round + 1);
     if (ev.type === "cup") return comp + " · " + (ev.stage || "");
+    if (ev.type === "qual") return comp + " · тур " + (ev.round + 1);
     if (ev.stage === "final") return comp + " · Финал";
     if (ev.type === "tour" || ev.type === "intl") return comp + " · " + (stages[ev.stage] || "Матч");
     return comp;
@@ -110,6 +111,7 @@
   UI.enter = function (st) {
     state = st;
     UI.state = st;
+    UI.leagueTier = null;
     if (FS.Social) FS.Social.ensure(st);
     UI.showApp();
     tab = "home";
@@ -209,7 +211,7 @@
         '<p class="muted small">Подведите итоги сезона и примите решение о будущем.</p>' +
         '<button class="btn primary block big mt-16" data-action="continue">ИТОГИ СЕЗОНА</button>';
     }
-    const isNat = ev.type === "intl";
+    const isNat = ev.type === "intl" || ev.type === "qual";
     const home = teamName(ev.home, isNat), away = teamName(ev.away, isNat);
     const userIsHome = ev.home === (isNat ? state.player.nat : state.player.clubId);
     return '<div class="card-head"><h3>Следующий матч</h3><span class="pill blue">' + e(eventLabel(ev)) + '</span></div>' +
@@ -543,7 +545,7 @@
 
   function renderMatchPre() {
     const ev = UI.match.ev;
-    const isNat = ev.type === "intl";
+    const isNat = ev.type === "intl" || ev.type === "qual";
     const userTeam = isNat ? state.player.nat : state.player.clubId;
     const home = teamName(ev.home, isNat), away = teamName(ev.away, isNat);
     const injured = UI.match.wasInjured;
@@ -597,7 +599,7 @@
   function renderMatchResult() {
     const m = UI.match.result.match;
     const ev = UI.match.ev;
-    const isNat = ev.type === "intl";
+    const isNat = ev.type === "intl" || ev.type === "qual";
     const userTeam = isNat ? state.player.nat : state.player.clubId;
     const home = teamName(ev.home, isNat), away = teamName(ev.away, isNat);
     const us = m.user;
@@ -802,6 +804,7 @@
   };
 
   UI.startNextSeason = function (choice) {
+    UI.leagueTier = null;
     FS.Career.rollover(state, choice);
     FS.Save.autosave(state);
     summary = null;

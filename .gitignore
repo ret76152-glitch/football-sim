@@ -2,6 +2,8 @@
 shot-*.png
 test.html
 _smoke.html
+_smoke*.html
 _shot.html
+logo-gallery.*
 node_modules/
 .DS_Store

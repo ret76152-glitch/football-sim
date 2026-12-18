@@ -126,6 +126,8 @@
     world.intl = null;
     world.intlResult = null;
     world.intlDone = false;
+    world.qual = null;
+    world.qualDone = false;
     world.awards = [];
     world.offers = [];
     world.comps = {};
@@ -174,14 +176,14 @@
       world.ratings = null;
     }
     // Европейские клубные турниры (только высший дивизион)
-    if (world.leagueTier === 1 && club && FS.leagueById[club.leagueId] && FS.leagueById[club.leagueId].ucl > 0) {
+    if (club && FS.leagueById[club.leagueId] && FS.leagueById[club.leagueId].ucl > 0) {
       const excluded = {};
       ["ucl", "uel", "uecl"].forEach(function (comp) {
         if (comp === "uecl" && FS.seasonYear(idx) < 2021) return;
         const teams = FS.Tournament.pickEuropean(state, idx, comp, excluded);
         world.compTeams[comp] = teams;
         teams.forEach(function (id) { excluded[id] = true; });
-        if (club && teams.indexOf(club.id) !== -1) {
+        if (world.leagueTier === 1 && club && teams.indexOf(club.id) !== -1) {
           world.comps[comp] = FS.Tournament.create("club", comp, idx, teams,
             (state.seed || 1) + ":" + comp + ":" + idx, club.id);
         }
@@ -480,6 +482,8 @@
     let guard = 0;
     while (state.world.week < wl.rounds && guard++ < 200) {
       const round = state.world.week;
+      const qualEv = nextQualEvent(state);
+      if (qualEv) { state.pending = qualEv; return qualEv; }
       const cupEv = pickCupEvent(state, true);
       if (cupEv) { state.pending = cupEv; return cupEv; }
       const tourEv = pickTourEvent(state);
@@ -510,6 +514,8 @@
     if (state.seasonOver) return { type: "seasonEnd" };
     if (!state.world.structure) return { type: "seasonEnd" };
     const round = state.world.week;
+    const qualEv = nextQualEvent(state);
+    if (qualEv) return qualEv;
     const cupEv = pickCupEvent(state, false);
     if (cupEv) return cupEv;
     const tourEv = pickTourEvent(state);
@@ -521,6 +527,129 @@
     if (intlEv) return intlEv;
     return { type: "seasonEnd" };
   };
+
+  function buildQualification(state) {
+    const comp = intlCompForSeason(state);
+    if (comp !== "wc" && comp !== "euro") { state.world.qualDone = true; return null; }
+    const idx = state.seasonIdx;
+    const p = state.player;
+    const nat = p.nat;
+    const conf = FS.confederationOf(nat);
+    if (comp === "euro" && conf !== "UEFA") { state.world.qualDone = true; return null; }
+    let pool = Object.keys(FS.NATIONS).filter(function (n) {
+      if (n === nat) return false;
+      if (FS.confederationOf(n) !== conf) return false;
+      return FS.nationSquad(n, idx).length >= 1;
+    });
+    if (pool.length < 3) {
+      pool = Object.keys(FS.NATIONS).filter(function (n) { return n !== nat && FS.nationSquad(n, idx).length >= 1; });
+    }
+    if (pool.length < 3) { state.world.qualDone = true; return null; }
+    const rating = FS.nationRating(nat, idx);
+    const rnd = FS.rng((state.seed || 1) + ":qual:" + comp + ":" + idx);
+    const near = pool.slice().sort(function (a, b) {
+      return Math.abs(FS.nationRating(a, idx) - rating) - Math.abs(FS.nationRating(b, idx) - rating);
+    }).slice(0, 12);
+    const opponents = FS.shuffle(near, rnd).slice(0, 3);
+    const group = [nat].concat(opponents);
+    const fx = FS.League.createFixtures(group, rnd);
+    const fixtures = fx.map(function (f) { return { round: f.round, home: f.home, away: f.away }; });
+    const rounds = 6;
+    const dueWeeks = [];
+    const L = state.world.structure ? state.world.structure.rounds : 38;
+    for (let i = 0; i < rounds; i++) {
+      dueWeeks.push(Math.min(L - 1, Math.max(1, Math.round((i + 1) * L / (rounds + 1)))));
+    }
+    const qual = {
+      comp: comp, group: group, fixtures: fixtures,
+      results: new Array(fixtures.length).fill(null),
+      currentRound: 0, totalRounds: rounds, dueWeeks: dueWeeks,
+      done: false, userNation: nat, qualified: null, userQualified: null, table: null
+    };
+    state.world.qual = qual;
+    return qual;
+  }
+
+  function simQualRound(state, q, round) {
+    const idx = state.seasonIdx;
+    const rnd = FS.rng((state.seed || 1) + ":qualr:" + q.comp + ":" + round + ":" + idx);
+    q.fixtures.forEach(function (f, i) {
+      if (f.round !== round || q.results[i]) return;
+      if (f.home === q.userNation || f.away === q.userNation) return;
+      q.results[i] = FS.Match.quick(FS.nationRating(f.home, idx), FS.nationRating(f.away, idx), rnd, { neutral: true });
+    });
+  }
+
+  function completeQualification(state) {
+    const q = state.world.qual;
+    if (!q || q.done) return q;
+    const idx = state.seasonIdx;
+    const rnd = FS.rng((state.seed || 1) + ":qualfin:" + q.comp + ":" + idx);
+    q.fixtures.forEach(function (f, i) {
+      if (!q.results[i]) q.results[i] = FS.Match.quick(FS.nationRating(f.home, idx), FS.nationRating(f.away, idx), rnd, { neutral: true });
+    });
+    const table = FS.League.table({ teams: q.group, fixtures: q.fixtures, rounds: q.totalRounds }, q.results, null);
+    q.table = table.map(function (r) { return { pos: r.pos, nation: r.clubId, p: r.p, pts: r.pts, gd: r.gd }; });
+    q.qualified = table.slice(0, 2).map(function (r) { return r.clubId; });
+    q.userQualified = q.qualified.indexOf(q.userNation) !== -1;
+    q.done = true;
+    if (q.userQualified) {
+      C.addNews(state, "Сборная " + FS.nationName(q.userNation) + " квалифицировалась на " + FS.COMPS[q.comp].name + ".", "nt");
+      FS.Social.event(state, "callup", { nation: FS.nationName(q.userNation), comp: FS.COMPS[q.comp].name });
+    } else {
+      C.addNews(state, "Сборная " + FS.nationName(q.userNation) + " не смогла квалифицироваться на " + FS.COMPS[q.comp].name + ".", "nt");
+    }
+    return q;
+  }
+
+  C.qualTable = function (state) {
+    const q = state.world.qual;
+    if (!q) return null;
+    if (q.table) return q.table;
+    return FS.League.table({ teams: q.group, fixtures: q.fixtures, rounds: q.totalRounds }, q.results, null)
+      .map(function (r) { return { pos: r.pos, nation: r.clubId, p: r.p, pts: r.pts, gd: r.gd }; });
+  };
+
+  function makeQualEvent(state, q, fixtureIndex) {
+    const f = q.fixtures[fixtureIndex];
+    return {
+      type: "qual", comp: q.comp,
+      compName: q.comp === "wc" ? "Отбор ЧМ" : "Отбор EURO",
+      stage: "Отбор", round: q.currentRound,
+      home: f.home, away: f.away,
+      userSide: f.home === q.userNation ? "home" : "away",
+      knockout: false, neutral: false,
+      fixtureIndex: fixtureIndex,
+      date: dateForEvent(state, { type: "cup" })
+    };
+  }
+
+  function nextQualEvent(state) {
+    if (state.world.qualDone) return null;
+    if (!state.world.qual) buildQualification(state);
+    const q = state.world.qual;
+    if (!q || q.done) return null;
+    let guard = 0;
+    while (guard++ < 8 && q.currentRound < q.totalRounds) {
+      const due = q.dueWeeks[q.currentRound];
+      if (state.world.week < due) return null;
+      simQualRound(state, q, q.currentRound);
+      const idx = q.fixtures.findIndex(function (f, i) {
+        return f.round === q.currentRound && !q.results[i] && (f.home === q.userNation || f.away === q.userNation);
+      });
+      if (idx >= 0 && isCalledUp(state)) return makeQualEvent(state, q, idx);
+      if (idx >= 0 && !q.results[idx]) {
+        const f = q.fixtures[idx];
+        q.results[idx] = FS.Match.quick(FS.nationRating(f.home, state.seasonIdx), FS.nationRating(f.away, state.seasonIdx),
+          FS.rng((state.seed || 1) + ":qualai:" + idx), { neutral: true });
+      }
+      if (q.fixtures.filter(function (f) { return f.round === q.currentRound; }).every(function (f) { return !!q.results[q.fixtures.indexOf(f)]; })) {
+        q.currentRound++;
+      } else break;
+    }
+    if (q.currentRound >= q.totalRounds) completeQualification(state);
+    return null;
+  }
 
   function intlCompForSeason(state) {
     const y = FS.seasonYear(state.seasonIdx);
@@ -544,8 +673,21 @@
     const comp = intlCompForSeason(state);
     if (!comp) { state.world.intlDone = true; return null; }
     if (!state.world.intl) {
-      const teams = FS.Tournament.intlTeams(comp, state.seasonIdx);
+      if (state.world.qual && !state.world.qual.done) completeQualification(state);
+      let teams = FS.Tournament.intlTeams(comp, state.seasonIdx);
       const p = state.player;
+      const q = state.world.qual;
+      if (q && q.comp === comp) {
+        if (q.userQualified) {
+          if (teams.indexOf(p.nat) === -1) {
+            teams = teams.slice(0, Math.max(0, teams.length - 1)).concat([p.nat]);
+          }
+        } else {
+          teams = teams.filter(function (n) { return n !== p.nat; });
+          state.world.intlDone = true;
+          return null;
+        }
+      }
       if (teams.indexOf(p.nat) === -1 || !isCalledUp(state)) {
         state.world.intlDone = true;
         if (teams.indexOf(p.nat) !== -1) C.addNews(state, "Тренер сборной не вызвал вас на " + FS.COMPS[comp].name + ".", "nt");
@@ -581,6 +723,7 @@
     if (!ev) return null;
     state.pending = null;
     if (ev.type === "league") return playLeague(state, ev);
+    if (ev.type === "qual") return playQual(state, ev);
     if (ev.type === "cup") return playCup(state, ev);
     if (ev.type === "tour") return playTour(state, ev);
     if (ev.type === "intl") return playIntl(state, ev);
@@ -647,6 +790,33 @@
 
   function mysideWin(a, b) { return a > b; }
 
+
+  function playQual(state, ev) {
+    const q = state.world.qual;
+    if (!q) return null;
+    const f = q.fixtures[ev.fixtureIndex];
+    if (!f) return null;
+    const sim = simulateForUser(state, ev, true, false);
+    q.results[ev.fixtureIndex] = [sim.match.hg, sim.match.ag];
+    simQualRound(state, q, q.currentRound);
+    updateFormAfterMatch(state, sim.match, q.userNation);
+    const us = registerUserMatch(state, sim.match, {
+      compName: ev.compName, clubId: null, isNt: true,
+      opponent: FS.nationName(ev.home === q.userNation ? ev.away : ev.home), userTeam: q.userNation
+    });
+    noteMatchOutcome(state, sim, ev, q.userNation, ev.compName, true, false);
+    addResultRow(state, {
+      comp: "qual", compName: ev.compName, stage: "Отбор", round: ev.round,
+      home: ev.home, away: ev.away, hg: sim.match.hg, ag: sim.match.ag,
+      date: ev.date, season: FS.seasonLabel(state.seasonIdx), userPlayed: !!(us && us.minutes > 0), nt: true
+    });
+    const roundFixtures = q.fixtures.filter(function (x) { return x.round === q.currentRound; });
+    if (roundFixtures.every(function (x) { return !!q.results[q.fixtures.indexOf(x)]; })) {
+      q.currentRound++;
+      if (q.currentRound >= q.totalRounds) completeQualification(state);
+    }
+    return { event: ev, match: sim.match, user: us, starts: sim.starts, userTeam: q.userNation };
+  }
 
   function playCup(state, ev) {
     const cup = state.world.cup;

@@ -457,7 +457,9 @@
     if (!c) return '<span class="crest ' + (sizeClass || "") + '">?</span>';
     const style = '--c1:' + c.c1 + ';--c2:' + c.c2 + ';';
     if (c.logo) {
-      return '<span class="crest ' + (sizeClass || "") + '" style="' + style + '"><img src="' + FS.esc(c.logo) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
+      return '<span class="crest has-logo ' + (sizeClass || "") + '" style="' + style + '">' +
+        '<span class="crest-fallback">' + FS.esc(c.short || "?") + '</span>' +
+        '<img src="' + FS.esc(c.logo) + '" alt="" loading="lazy" onerror="this.remove()"></span>';
     }
     return '<span class="crest ' + (sizeClass || "") + '" style="' + style + '">' + FS.esc(c.short || "?") + "</span>";
   };

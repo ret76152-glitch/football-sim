@@ -1,5 +1,5 @@
 /* FOOTBALL SIM — офлайн-кэш (при обновлении игры поднимите версию) */
-const CACHE = "footballsim-v3";
+const CACHE = "footballsim-v4";
 const CORE = new URL("index.html", self.location).href;
 const FILES = [
   "./", "index.html", "manifest.webmanifest", "assets/favicon.svg",

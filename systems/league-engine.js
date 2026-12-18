@@ -32,7 +32,6 @@
 
   FS.League.structure = function (leagueId, seasonIdx, seed, teams) {
     const clubs = teams && teams.length ? teams.slice() : FS.clubsOfLeague(leagueId, seasonIdx).map(function (c) { return c.id; });
-    if (clubs.length % 2 === 1) clubs.pop();
     const rnd = FS.rng((seed || 1) + ":" + leagueId + ":" + seasonIdx);
     const fixtures = FS.League.createFixtures(clubs, rnd);
     let maxRound = 0;

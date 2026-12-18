@@ -136,3 +136,19 @@
     return FS.NATIONS[code] || { name: code || "—", flag: "🏳️" };
   };
 })(window.FS = window.FS || {});
+
+/* Конфедерации для отборочных циклов */
+(function (FS) {
+  FS.CONFEDERATIONS = {
+    UEFA: ["ALB", "ARM", "AUT", "BLR", "BEL", "BIH", "BUL", "CRO", "CYP", "CZE", "DEN", "ENG", "FIN", "FRA", "GEO", "GER", "GRE", "HUN", "ISR", "ITA", "KAZ", "MNE", "NED", "MKD", "NIR", "NOR", "POL", "POR", "IRL", "ROU", "RUS", "SCO", "SRB", "SVK", "SVN", "ESP", "SWE", "SUI", "TUR", "UKR", "WAL"],
+    CONMEBOL: ["ARG", "BRA", "URU", "COL", "CHI", "ECU", "PAR", "PER"],
+    CONCACAF: ["USA", "MEX", "CAN", "CRC", "JAM"],
+    AFC: ["JPN", "KOR", "AUS", "IRN", "KSA", "UAE", "QAT", "UZB", "CHN", "THA", "IDN"],
+    CAF: ["EGY", "NGA", "GHA", "CIV", "CMR", "SEN", "MLI", "GUI", "GAB", "BFA", "COD", "RSA", "TUN", "ALG", "MAR", "ANG", "ZAM", "CPV"]
+  };
+  FS.confederationOf = function (nat) {
+    const c = FS.CONFEDERATIONS;
+    for (const k in c) if (c[k].indexOf(nat) !== -1) return k;
+    return "OTHER";
+  };
+})(window.FS = window.FS || {});

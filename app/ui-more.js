@@ -259,6 +259,25 @@
     } else if (s.world.intlResult) {
       t = '<div class="notice mt-16">' + e(FS.COMPS[s.world.intlResult.comp].name) + ': победитель — <b>' + e(FS.nationName(s.world.intlResult.champion)) + '</b></div>';
     }
+    let qHTML = "";
+    const q = s.world.qual;
+    if (q) {
+      const rows = FS.Career.qualTable(s) || [];
+      const qStatus = q.done ? (q.userQualified ? "Вы квалифицировались" : "Не квалифицировались") : "Тур " + Math.min(q.currentRound + 1, q.totalRounds) + " / " + q.totalRounds;
+      const qClass = q.done ? (q.userQualified ? "green" : "red") : "blue";
+      const userFixtures = q.fixtures.filter(function (f) { return f.home === nat || f.away === nat; });
+      qHTML = '<div class="card mt-16"><div class="card-head"><h3>Отбор · ' + e(FS.COMPS[q.comp].name) + '</h3><span class="pill ' + qClass + '">' + e(qStatus) + '</span></div>' +
+        '<div class="table-wrap"><table class="tbl" style="min-width:380px"><thead><tr><th>#</th><th style="text-align:left">Сборная</th><th>И</th><th>О</th><th>РМ</th></tr></thead><tbody>' +
+        rows.map(function (r) {
+          return '<tr class="' + (r.nation === nat ? 'me' : '') + '"><td>' + r.pos + '</td><td class="team"><span class="flag">' + FS.nationFlag(r.nation) + '</span> ' + e(FS.nationName(r.nation)) + '</td><td>' + (q.done ? 6 : '—') + '</td><td class="pts">' + r.pts + '</td><td>' + (r.gd > 0 ? '+' + r.gd : r.gd) + '</td></tr>';
+        }).join("") + '</tbody></table></div>' +
+        '<div class="tiny muted mt-10">Топ-2 группы выходят в финальную стадию. Матчи отбора проходят в международные окна.</div>' +
+        (userFixtures.length ? '<div class="tiny muted mt-10 mb-8">Матчи вашей сборной</div>' + userFixtures.map(function (f, i) {
+          const res = q.results[q.fixtures.indexOf(f)];
+          return '<div class="result-line"><span class="grow truncate">' + e(FS.nationName(f.home)) + ' — ' + e(FS.nationName(f.away)) + '</span><span class="sc">' + (res ? res[0] + ':' + res[1] : '—') + '</span></div>';
+        }).join('') : '') +
+        '</div>';
+    }
     return '<div class="card"><div class="card-head"><h3>Сборная ' + e(FS.nationName(nat)) + '</h3><span class="flag" style="font-size:26px">' + FS.nationFlag(nat) + '</span></div>' +
       '<div class="stat-grid">' +
         '<div class="stat blue"><b>' + p.nt.caps + '</b><span>матчи</span></div>' +
@@ -267,7 +286,7 @@
         '<div class="stat"><b>' + sq.length + '</b><span>игроков в базе</span></div>' +
       '</div>' +
       '<div class="tiny muted mt-10">Вызов в сборную зависит от рейтинга, формы и конкуренции. Матчи сборной — отборочные турниры и финальные стадии ЧМ, EURO и Лиги наций.</div>' +
-      '</div>' + t;
+      '</div>' + qHTML + t;
   }
 
 
@@ -850,7 +869,7 @@
   UI.showWindow = function (kind) {
     const s = S();
     if (!s) return;
-    $("bottomnav").classList.add("hidden");
+    document.getElementById("bottomnav").classList.add("hidden");
     document.getElementById("screen").classList.add("no-nav");
     document.getElementById("screen").innerHTML = winterHTML();
     window.scrollTo(0, 0);
@@ -932,7 +951,7 @@
       const results = FS.League.simulateAll(struct, FS.rng((s.seed || 1) + ":coachview:" + c.seasonIdx + ":" + tier), ratings);
       const table = FS.League.table(struct, results, null);
       return '<div class="fade-in"><div class="section-head"><div><h2>' + e(FS.divisionName(club.leagueId, tier)) + '</h2><div class="tiny muted">Прогноз сезона ' + e(FS.seasonLabel(c.seasonIdx)) + '</div></div></div>' +
-        '<div class="card">' + tableHTML(table, league, c.clubId) + '</div>' +
+        '<div class="card">' + tableHTML(table, league, c.clubId, { tier: tier }) + '</div>' +
         '<div class="card mt-16"><div class="card-head"><h3>Тренерская история</h3></div>' +
           (c.history.length ? c.history.slice(0, 8).map(function (x) {
             return '<div class="result-line"><span class="grow">' + e(x.season) + " · " + e(FS.clubName(x.clubId)) + '</span><span class="sc">' + x.position + ' место</span></div>';

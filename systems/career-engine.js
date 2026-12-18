@@ -1343,11 +1343,63 @@
     state.coach = {
       clubId: clubId, tier: tier, seasonIdx: state.seasonIdx + 1,
       contractUntil: FS.seasonYear(state.seasonIdx) + 3,
-      history: [], reputation: 50, trophies: []
+      history: [], reputation: 50, trophies: [],
+      tactics: { formation: "4-3-3", style: "balanced", mentality: "balanced", pressing: "medium" },
+      morale: 62, fanSentiment: 55, pressSeason: -1
     };
     C.addNews(state, "Новая карьера: " + state.player.name + " назначен главным тренером " + club.name + ".", "coach");
     FS.Social.event(state, "coach", { club: club.name });
     return true;
+  };
+
+  C.tacticsBonus = function (coach) {
+    const t = coach.tactics || {};
+    let b = 0;
+    if (t.formation === "4-3-3") b += 0.5;
+    else if (t.formation === "4-2-3-1") b += 0.6;
+    else if (t.formation === "4-4-2") b += 0.3;
+    else if (t.formation === "3-5-2") b += 0.4;
+    else if (t.formation === "5-3-2") b -= 0.2;
+    if (t.style === "possession") b += 0.5;
+    else if (t.style === "counter") b += 0.4;
+    else if (t.style === "press") b += 0.3;
+    else if (t.style === "direct") b += 0.2;
+    if (t.mentality === "attacking") b += 0.7;
+    else if (t.mentality === "defensive") b += 0.2;
+    if (t.pressing === "high") b += 0.3;
+    else if (t.pressing === "low") b -= 0.1;
+    b += ((coach.morale || 60) - 60) / 25;
+    b += ((coach.fanSentiment || 50) - 50) / 50;
+    return FS.clamp(b, -2.5, 2.5);
+  };
+
+  C.setCoachTactics = function (state, tactics) {
+    if (!state.coach) return false;
+    state.coach.tactics = Object.assign({}, state.coach.tactics || {}, tactics || {});
+    C.addNews(state, "Тренерский штаб обновил тактические установки: " + state.coach.tactics.formation + ", " + state.coach.tactics.style + ".", "coach");
+    return true;
+  };
+
+  C.pressQuestion = function (state) {
+    const idx = state.coach ? state.coach.seasonIdx : state.seasonIdx;
+    const list = FS.PRESS_QUESTIONS || [];
+    if (!list.length) return null;
+    const rnd = FS.rng((state.seed || 1) + ":press:" + idx);
+    return list[Math.floor(rnd() * list.length)];
+  };
+
+  C.answerPress = function (state, optionIndex) {
+    const coach = state.coach;
+    if (!coach) return null;
+    const q = C.pressQuestion(state);
+    if (!q || !q.options[optionIndex]) return null;
+    const o = q.options[optionIndex];
+    coach.morale = FS.clamp((coach.morale || 60) + (o.morale || 0), 1, 99);
+    coach.reputation = FS.clamp((coach.reputation || 50) + (o.rep || 0), 1, 99);
+    coach.fanSentiment = FS.clamp((coach.fanSentiment || 55) + (o.fans || 0), 1, 99);
+    coach.pressSeason = coach.seasonIdx;
+    C.addNews(state, 'Пресс-конференция: "' + o.text + '".', "coach");
+    return { question: q.q, answer: o.text, morale: coach.morale, reputation: coach.reputation, fans: coach.fanSentiment };
   };
 
   C.simCoachSeason = function (state) {
@@ -1363,6 +1415,7 @@
     const teams = div ? div[String(tier)] : FS.clubsOfLeague(league.id, idx).map(function (c) { return c.id; });
     const struct = FS.League.structure(league.id, idx, state.seed || 1, teams);
     const ratings = FS.League.ratings(league.id, idx, null, teams);
+    ratings[coach.clubId] = FS.clamp((ratings[coach.clubId] || 65) + C.tacticsBonus(coach), 40, 96);
     const results = FS.League.simulateAll(struct, FS.rng((state.seed || 1) + ":coach:" + idx + ":" + coach.clubId), ratings);
     const table = FS.League.table(struct, results, null);
     const pos = table.findIndex(function (r) { return r.clubId === coach.clubId; }) + 1;
@@ -1380,6 +1433,8 @@
       pts: table[pos - 1] ? table[pos - 1].pts : 0, note: note, sacked: sacked
     });
     coach.reputation = FS.clamp(coach.reputation + (pos <= 4 ? 6 : pos <= 8 ? 2 : -3), 1, 99);
+    coach.morale = FS.clamp((coach.morale || 60) + (pos <= 3 ? 8 : pos <= 8 ? 2 : -8), 1, 99);
+    coach.fanSentiment = FS.clamp((coach.fanSentiment || 55) + (pos <= 3 ? 10 : pos <= 8 ? 3 : -10), 1, 99);
     const summary = {
       season: FS.seasonLabel(idx), club: club.name, league: FS.divisionName(league.id, tier), tier: tier,
       position: pos, teams: table.length, pts: table[pos - 1] ? table[pos - 1].pts : 0,

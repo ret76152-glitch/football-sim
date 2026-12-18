@@ -483,6 +483,32 @@
     UI.showApp(); UI.render();
     UI.toast("Вы назначены тренером " + FS.clubName(id), "good");
   };
+  A.setCoachTactics = function () {
+    const s = S();
+    if (!s || !s.coach) return;
+    const val = function (id) { const el = document.getElementById(id); return el ? el.value : null; };
+    FS.Career.setCoachTactics(s, { formation: val("ct-formation"), style: val("ct-style"), mentality: val("ct-mentality"), pressing: val("ct-pressing") });
+    FS.Save.autosave(s);
+    UI.toast("Тактика обновлена", "good");
+    UI.actions.tab("home");
+  };
+  A.coachPress = function () {
+    const s = S();
+    if (!s || !s.coach) return;
+    if (s.coach.pressSeason === s.coach.seasonIdx) { UI.toast("Пресс-конференция уже проведена в этом сезоне"); return; }
+    const q = FS.Career.pressQuestion(s);
+    if (!q) { UI.toast("Вопросы недоступны", "bad"); return; }
+    UI.modal('<p class="small" style="font-weight:650;margin-bottom:12px">' + e(q.q) + '</p><div class="grid" style="grid-template-columns:1fr">' +
+      q.options.map(function (o, i) { return '<button class="btn soft block" data-action="pressAnswer:' + i + '">' + e(o.text) + '</button>'; }).join("") +
+      '</div><div class="tiny muted mt-10">Ответ влияет на мораль команды, репутацию тренера и настроение болельщиков.</div>', { title: "Пресс-конференция" });
+  };
+  A.pressAnswer = function (arg) {
+    const s = S();
+    if (!s) return;
+    const r = FS.Career.answerPress(s, Number(arg));
+    UI.closeModal();
+    if (r) { FS.Save.autosave(s); UI.toast("Пресс-конференция: " + r.answer, "good"); UI.actions.tab("home"); }
+  };
   A.simCoach = function () {
     const s = S();
     if (!s || !s.coach) return;
@@ -862,6 +888,22 @@
   A.winterSkip = function () { closeWinter("Зимнее окно пропущено"); };
 
   /* ======================= ТРЕНЕР ======================= */
+  function tacticsCard(c) {
+    const t = c.tactics || {};
+    const opt = function (val, cur, label) { return '<option value="' + val + '"' + (cur === val ? ' selected' : '') + '>' + label + '</option>'; };
+    const bonus = FS.Career.tacticsBonus(c);
+    return '<div class="card mt-16"><div class="card-head"><h3>Тактика</h3><span class="pill ' + (bonus >= 0 ? "green" : "red") + '">' + (bonus >= 0 ? "+" : "") + Math.round(bonus * 10) / 10 + ' к силе</span></div>' +
+      '<div class="field-row"><div class="field"><label>Схема</label><select id="ct-formation">' +
+      opt("4-3-3", t.formation, "4-3-3") + opt("4-2-3-1", t.formation, "4-2-3-1") + opt("4-4-2", t.formation, "4-4-2") + opt("3-5-2", t.formation, "3-5-2") + opt("5-3-2", t.formation, "5-3-2") + '</select></div>' +
+      '<div class="field"><label>Стиль</label><select id="ct-style">' +
+      opt("balanced", t.style, "Сбалансированный") + opt("possession", t.style, "Владение") + opt("counter", t.style, "Контратаки") + opt("press", t.style, "Прессинг") + opt("direct", t.style, "Длинные передачи") + '</select></div></div>' +
+      '<div class="field-row"><div class="field"><label>Менталитет</label><select id="ct-mentality">' +
+      opt("defensive", t.mentality, "Оборонительный") + opt("balanced", t.mentality, "Сбалансированный") + opt("attacking", t.mentality, "Атакующий") + '</select></div>' +
+      '<div class="field"><label>Интенсивность прессинга</label><select id="ct-pressing">' +
+      opt("low", t.pressing, "Низкая") + opt("medium", t.pressing, "Средняя") + opt("high", t.pressing, "Высокая") + '</select></div></div>' +
+      '<button class="btn soft block mt-10" data-action="setCoachTactics">Сохранить тактику</button></div>';
+  }
+
   UI.coachHTML = function (tab) {
     const s = S();
     const c = s.coach;
@@ -901,8 +943,11 @@
         '<div class="grow"><div class="player-name">' + e(club.name) + '</div><div class="player-meta">' + e(FS.divisionName(club.leagueId, tier)) + ' · база ' + club.base + '</div>' +
         '<div class="player-meta">Контракт до ' + c.contractUntil + ' · сезон ' + e(FS.seasonLabel(c.seasonIdx)) + '</div></div></div></div>' +
       '<div class="card mt-16"><div class="card-head"><h3>Сезон</h3><span class="pill">' + e(FS.seasonLabel(c.seasonIdx)) + '</span></div>' +
-        '<p class="muted small">Симулируйте сезон: результаты зависят от силы клуба и лиги. По итогам возможны увольнение и предложения.</p>' +
-        '<button class="btn primary block big mt-16" data-action="simCoach">СИМУЛИРОВАТЬ СЕЗОН</button></div>' +
+        '<p class="muted small">Симулируйте сезон: результаты зависят от силы клуба, тактики, морали и лиги.</p>' +
+        '<div class="stat-grid mt-10"><div class="stat blue"><b>' + Math.round(c.morale || 60) + '</b><span>мораль</span></div><div class="stat green"><b>' + Math.round(c.fanSentiment || 55) + '</b><span>фанаты</span></div><div class="stat gold"><b>' + c.reputation + '</b><span>репутация</span></div></div>' +
+        '<button class="btn primary block big mt-16" data-action="simCoach">СИМУЛИРОВАТЬ СЕЗОН</button>' +
+        '<button class="btn soft block mt-10" data-action="coachPress"' + (c.pressSeason === c.seasonIdx ? ' disabled' : '') + '>' + (c.pressSeason === c.seasonIdx ? 'Пресс-конференция проведена' : 'ПРЕСС-КОНФЕРЕНЦИЯ') + '</button></div>' +
+      tacticsCard(c) +
       '<div class="card mt-16"><div class="card-head"><h3>История</h3></div>' +
         (c.history.length ? c.history.map(function (x) {
           return '<div class="result-line"><span class="grow">' + e(x.season) + " · " + e(FS.clubName(x.clubId)) + '</span><span class="tiny muted">' + e(x.note) + '</span><span class="sc">' + x.position + '</span></div>';
